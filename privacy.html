@@ -9,28 +9,36 @@
 <body>
 <main>
 <h1>プライバシーポリシー</h1>
-<p class="meta">actuator ／ 制定日：2026年10月15日 ／ 改定日：2026年11月1日（ブラウザの拡張機能に利用制限のルールを追加） ／ <a href="./">トップへ</a></p>
+<p class="meta">actuator ／ 制定日：2026年10月15日 ／ 改定日：2026年11月1日（Google カレンダーの予定を、本人の操作で作る・変える・削除できるようにした） ／ <a href="./">トップへ</a></p>
 
 <h2>対象</h2>
 <p>actuator は開発者が自分ひとりで使う個人用のアプリです。Google のアカウントを接続するのも、ブラウザの拡張機能を登録するのも開発者本人だけで、ほかの人のデータは扱いません。</p>
 
 <h2>Google から受け取るデータ</h2>
-<p>許可の範囲は <code>https://www.googleapis.com/auth/calendar.events.readonly</code>（予定の読み取りだけ）です。Google Calendar API から、次の項目だけを受け取ります。</p>
+<p>許可の範囲は <code>https://www.googleapis.com/auth/calendar.events</code>（予定の読み取りと、予定の作成・変更・削除）です。Google Calendar API から、次の項目だけを受け取ります。</p>
 <ul>
-<li>予定の ID、題名、開始と終了の日時</li>
+<li>予定の ID、タイトル、開始と終了の日時</li>
 <li>予定の状態（確定・仮・取り消し）、予定の種類、「予定あり／予定なし」の区別</li>
 <li>本人の出欠の返事（参加しない予定を表示しないため）</li>
+<li>本人が主催者か、参加者が本人だけか、予定がロックされているか（本人だけの予定かを判定するため）</li>
 </ul>
 <p>予定の説明、場所、ほかの参加者の名前やメールアドレスは受け取りません。</p>
 
+<h2>Google カレンダーへの書き込み</h2>
+<ul>
+<li>開発者本人が予定の画面で操作したときだけ、本人のメインのカレンダー（<code>primary</code>）に予定を作る、または本人だけの予定（本人が主催者で、ほかの参加者がいない予定）のタイトルと日時を変える・削除します</li>
+<li>書き込むのはタイトル、開始と終了の日時、終日かどうかだけです。ほかの人が参加している予定、招待された予定は変えません。参加者への通知も送りません</li>
+<li>自動で書き込むことはありません</li>
+</ul>
+
 <h2>使い方</h2>
-<p>受け取った予定は、actuator の予定の画面に表示するためだけに使います。広告、ほかの目的での分析、AI モデルの学習には使いません。</p>
+<p>受け取った予定は、actuator の予定の画面に表示し、本人の操作で予定を変えるためだけに使います。広告、ほかの目的での分析、AI モデルの学習には使いません。</p>
 
 <h2>保存と管理</h2>
 <ul>
-<li>予定のデータは保存しません。画面の表示のたびに Google から取得し、応答を返した後は残しません</li>
+<li>予定のデータは保存しません。画面の表示・操作のたびに Google から取得・送信し、応答を返した後は残しません</li>
 <li>Google の接続の鍵（refresh token）は、開発者が管理する Cloudflare Workers の暗号化されたシークレットにだけ保管します。短い期限の鍵（access token）は、サーバーのメモリにだけ一時的に置きます</li>
-<li>鍵や予定の題名をログに記録しません</li>
+<li>鍵や予定のタイトルをログに記録しません</li>
 </ul>
 
 <h2>第三者への提供</h2>
@@ -40,7 +48,7 @@
 <p>actuator が Google API から受け取った情報の使用と移転は、限定的使用の要件を含め、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> に従います。</p>
 
 <h2>アクセスの取り消し</h2>
-<p><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティとの接続</a> から、いつでも actuator のアクセスを取り消せます。取り消すと、actuator は予定を読めなくなります。</p>
+<p><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティとの接続</a> から、いつでも actuator のアクセスを取り消せます。取り消すと、actuator は予定を読めなくなり、書き込めなくなります。</p>
 
 <h2 id="extension">ブラウザの拡張機能</h2>
 <p>actuator のブラウザの拡張機能（Chrome ウェブストア・Edge アドオン）は、開発者本人の予約の間と、本人が決めた利用制限のルールの時間に、本人が決めたサイトを開けないようにするための道具です。</p>
@@ -58,26 +66,34 @@
 <hr>
 
 <h1>Privacy Policy</h1>
-<p class="meta">actuator / Effective: October 15, 2026 / Updated: November 1, 2026 (usage-limit rules added to the browser extension)</p>
+<p class="meta">actuator / Effective: October 15, 2026 / Updated: November 1, 2026 (events can now be created, changed and deleted by the user's own actions)</p>
 
 <h2>Scope</h2>
 <p>actuator is a personal app used only by its developer. Only the developer connects their own Google account and pairs the browser extension; no other person's data is handled.</p>
 
 <h2>Data received from Google</h2>
-<p>The only scope requested is <code>https://www.googleapis.com/auth/calendar.events.readonly</code>. From the Google Calendar API, actuator receives only:</p>
+<p>The only scope requested is <code>https://www.googleapis.com/auth/calendar.events</code> (reading events, and creating, changing and deleting events). From the Google Calendar API, actuator receives only:</p>
 <ul>
 <li>Event ID, title, start and end time</li>
 <li>Event status, event type, and whether the event is marked busy or free</li>
 <li>The user's own response status (to hide declined events)</li>
+<li>Whether the user is the organizer, whether the user is the only attendee, and whether the event is locked (to decide whether the event is the user's own)</li>
 </ul>
 <p>Event descriptions, locations, and other attendees' names or email addresses are not requested.</p>
 
+<h2>Writing to Google Calendar</h2>
+<ul>
+<li>Only when the developer acts on the schedule screen, actuator creates an event in the developer's primary calendar, or changes or deletes the developer's own event (organized by the developer, with no other attendees).</li>
+<li>Only the title, start and end time, and the all-day flag are written. Events with other attendees and invitations are never changed, and no notifications are sent to attendees.</li>
+<li>Nothing is written automatically.</li>
+</ul>
+
 <h2>Use</h2>
-<p>Event data is used only to display events on actuator's schedule screen. It is not used for advertising, unrelated analytics, or training AI models.</p>
+<p>Event data is used only to display events on actuator's schedule screen and to change events at the user's request. It is not used for advertising, unrelated analytics, or training AI models.</p>
 
 <h2>Storage</h2>
 <ul>
-<li>Event data is not stored. It is fetched from Google for each display request and discarded after the response is returned.</li>
+<li>Event data is not stored. It is fetched from or sent to Google for each display or edit request and discarded after the response is returned.</li>
 <li>The refresh token is kept only as an encrypted secret in Cloudflare Workers managed by the developer. Short-lived access tokens are kept only in server memory.</li>
 <li>Tokens and event titles are not written to logs.</li>
 </ul>
