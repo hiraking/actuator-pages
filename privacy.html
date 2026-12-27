@@ -9,7 +9,7 @@
 <body>
 <main>
 <h1>プライバシーポリシー</h1>
-<p class="meta">actuator ／ 制定日：2026年10月15日 ／ 改定日：2026年11月1日（Google カレンダーの予定を、本人の操作で作る・変える・削除できるようにした） ／ <a href="./">トップへ</a></p>
+<p class="meta">actuator ／ 制定日：2026年10月15日 ／ 改定日：2026年12月27日（ブラウザの拡張機能で、公開の一覧を使って成人向けサイトをブロックできるようにした） ／ <a href="./">トップへ</a></p>
 
 <h2>対象</h2>
 <p>actuator は開発者が自分ひとりで使う個人用のアプリです。Google のアカウントを接続するのも、ブラウザの拡張機能を登録するのも開発者本人だけで、ほかの人のデータは扱いません。</p>
@@ -53,10 +53,11 @@
 <h2 id="extension">ブラウザの拡張機能</h2>
 <p>actuator のブラウザの拡張機能（Chrome ウェブストア・Edge アドオン）は、開発者本人の予約の間と、本人が決めた利用制限のルールの時間に、本人が決めたサイトを開けないようにするための道具です。</p>
 <ul>
-<li>扱うのは、登録のトークン、本人が指定した actuator のサーバーの URL、そのサーバーから受け取る予約・利用制限のルール（一時解除を含む）・止めるサイトの一覧だけです。どれもブラウザの中（<code>chrome.storage.local</code>）にだけ置きます</li>
-<li>通信するのは、登録のときに本人が指定した actuator のサーバーだけです。トークンはそのサーバーへの問い合わせにだけ使います</li>
+<li>扱うのは、登録のトークン、本人が指定した actuator のサーバーの URL、そのサーバーから受け取る予約・利用制限のルール（一時解除を含む）・止めるサイトの一覧と、公開されている成人向けサイトのドメインの一覧だけです。どれもブラウザの中（<code>chrome.storage.local</code>）にだけ置きます</li>
+<li>通信するのは、登録のときに本人が指定した actuator のサーバーと、GitHub（<code>raw.githubusercontent.com</code>）だけです。GitHub からは、成人向けサイトをブロックするルールがあるときだけ、公開されているドメインの一覧を1日1回ダウンロードします。GitHub に閲覧の情報やトークンは送りません。開いたサイトとの照合はブラウザの中で行います。トークンは actuator のサーバーへの問い合わせにだけ使います</li>
+<li>成人向けサイトをブロックしている間は、Google・Bing・DuckDuckGo・Brave Search の検索の URL を、セーフサーチになるように書き換えます。検索の内容は記録も送信もしません</li>
 <li>閲覧の履歴、開いたページの URL や中身、入力した文字は集めず、どこにも送りません。止めた・開けなかったという記録も送りません</li>
-<li>広告・分析・第三者のサービスは使いません</li>
+<li>広告・分析のサービスは使いません。第三者のサービスは、上の GitHub からのダウンロードだけです</li>
 <li>拡張機能を外すと、ブラウザの中に置いた情報はすべて消えます</li>
 </ul>
 
@@ -66,7 +67,7 @@
 <hr>
 
 <h1>Privacy Policy</h1>
-<p class="meta">actuator / Effective: October 15, 2026 / Updated: November 1, 2026 (events can now be created, changed and deleted by the user's own actions)</p>
+<p class="meta">actuator / Effective: October 15, 2026 / Updated: December 27, 2026 (the browser extension can block adult sites using a public domain list)</p>
 
 <h2>Scope</h2>
 <p>actuator is a personal app used only by its developer. Only the developer connects their own Google account and pairs the browser extension; no other person's data is handled.</p>
@@ -110,10 +111,11 @@
 <h2 id="extension-en">Browser extension</h2>
 <p>The actuator browser extension (Chrome Web Store and Edge Add-ons) blocks sites chosen by the developer during the developer's own scheduled work blocks and at the times set by the developer's usage-limit rules.</p>
 <ul>
-<li>It handles only a pairing token, the URL of the actuator server specified by the user, and the schedule, usage-limit rules (including temporary unlocks) and blocked-site list received from that server. All of these are kept only inside the browser (<code>chrome.storage.local</code>).</li>
-<li>It communicates only with the actuator server specified at pairing. The token is used only for requests to that server.</li>
+<li>It handles only a pairing token, the URL of the actuator server specified by the user, and the schedule, usage-limit rules (including temporary unlocks) and blocked-site list received from that server, plus a public list of adult-site domains. All of these are kept only inside the browser (<code>chrome.storage.local</code>).</li>
+<li>It communicates only with the actuator server specified at pairing and GitHub (<code>raw.githubusercontent.com</code>). Only when a rule blocks adult sites, it downloads a public domain list from GitHub once a day. No browsing data or token is sent to GitHub; sites are matched against the list inside the browser. The token is used only for requests to the actuator server.</li>
+<li>While adult sites are blocked, it rewrites search URLs on Google, Bing, DuckDuckGo and Brave Search to turn on safe search. Searches are neither recorded nor transmitted by the extension.</li>
 <li>It does not collect or transmit browsing history, visited URLs, page content, or typed input. It does not report blocking events.</li>
-<li>It uses no advertising, analytics, or third-party services.</li>
+<li>It uses no advertising or analytics services. The only third-party service is the GitHub download described above.</li>
 <li>Removing the extension deletes all data it stored in the browser.</li>
 </ul>
 
